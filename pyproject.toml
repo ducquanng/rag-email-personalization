@@ -1,0 +1,23 @@
+# This project is a Streamlit app rather than an installable package, so this
+# file only carries tool configuration.
+
+[tool.ruff]
+line-length = 110
+
+# Pin the rule set explicitly. With no `select`, ruff lints against whatever its
+# current defaults are, so a new release turns on new rules and CI fails on code
+# that has not changed.
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B", "C4"]
+
+[tool.ruff.lint.per-file-ignores]
+# The prompts are prose: wrapping them would change the text sent to the model.
+"prompts.py" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = [
+    # langchain-community is sunset upstream; the FAISS wrapper still lives there
+    # and has no drop-in replacement, so the warning is acknowledged, not fixed.
+    "ignore::DeprecationWarning:core",
+]

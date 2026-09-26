@@ -1,0 +1,16 @@
+# Credentials
+.env
+
+# Generated vector store: rebuilt from the spreadsheet on first run
+vstore/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+venv/
+.venv/
+
+# macOS
+.DS_Store

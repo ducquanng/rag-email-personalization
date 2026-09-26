@@ -1,0 +1,12 @@
+# Pinned exactly: an unpinned LangChain stack breaks on the next minor release,
+# and this project's imports moved between packages once already.
+langchain-core==1.6.5
+langchain-community==0.4.2
+langchain-openai==1.6.6
+langchain-text-splitters==1.1.2
+faiss-cpu==1.15.1
+openai==3.19.2
+pandas==3.0.2
+openpyxl==3.1.5
+python-dotenv==1.2.2
+streamlit==1.64.0
