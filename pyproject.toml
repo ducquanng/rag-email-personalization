@@ -16,6 +16,7 @@ select = ["E", "W", "F", "I", "UP", "B", "C4"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = [".", "tests"]
 filterwarnings = [
     # langchain-community is sunset upstream; the FAISS wrapper still lives there
     # and has no drop-in replacement, so the warning is acknowledged, not fixed.
