@@ -1,0 +1,9 @@
+{
+  "_note": "Sample sender for the v2 pipeline. The organisation is the thesis client; the person is invented.",
+  "name": "De MKB Werkplaats",
+  "description": "De MKB Werkplaats koppelt mkb-bedrijven aan studententeams van mbo, hbo en universiteit, die in een praktijkopdracht een vraag van het bedrijf uitwerken.",
+  "sender_name": "Sanne Jansen",
+  "sender_role": "Accountmanager",
+  "signature": "Met vriendelijke groet,\nSanne Jansen\nAccountmanager, De MKB Werkplaats",
+  "opt_out": "Liever geen berichten meer van De MKB Werkplaats? Een antwoord met 'stop' is genoeg."
+}

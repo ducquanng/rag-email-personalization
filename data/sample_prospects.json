@@ -1,0 +1,317 @@
+{
+  "_note": "Invented prospects for the v1-versus-v2 evaluation. Companies, people and signals are fictional.",
+  "prospects": [
+    {
+      "id": "p01",
+      "note": "Clear signal that matches the offer.",
+      "challenge": "Slimme Voorraad",
+      "prospect": {
+        "company_name": "Bouwmaterialen Van Rijn",
+        "industry": "Groothandel in bouwmaterialen",
+        "size": "25 medewerkers",
+        "location": "Voorbeeldstad",
+        "website_summary": "Levert bouwmaterialen aan aannemers in de regio, met een eigen afhaalbalie en bezorging."
+      },
+      "contact": {
+        "name": "Mark van Rijn",
+        "role": "Eigenaar",
+        "salutation": "Beste heer Van Rijn,"
+      },
+      "signals": [
+        {
+          "id": "s1",
+          "type": "vacancy",
+          "date": "2026-11-18",
+          "text": "Vacature voor een magazijnmedewerker die ook de voorraadadministratie bijhoudt."
+        }
+      ],
+      "settings": {
+        "formality": "u",
+        "cta_type": "interest"
+      }
+    },
+    {
+      "id": "p02",
+      "note": "je-form; signal with a year the email may use.",
+      "challenge": "Slimme Voorraad",
+      "prospect": {
+        "company_name": "Tuincentrum De Linde",
+        "industry": "Tuincentrum",
+        "size": "40 medewerkers",
+        "location": "Voorbeeldstad",
+        "website_summary": "Tuincentrum met planten, tuinmeubelen en een webwinkel."
+      },
+      "contact": {
+        "name": "Fatima El Amrani",
+        "role": "Bedrijfsleider",
+        "salutation": "Hoi Fatima,"
+      },
+      "signals": [
+        {
+          "id": "s1",
+          "type": "news",
+          "date": "2026-10-02",
+          "text": "Opende in oktober 2026 een tweede vestiging in Oosterdorp."
+        }
+      ],
+      "settings": {
+        "formality": "je",
+        "cta_type": "interest"
+      }
+    },
+    {
+      "id": "p03",
+      "note": "No contact and no signals: falls back to an industry problem and 'Goedendag,'.",
+      "challenge": "Reststroom in Kaart",
+      "prospect": {
+        "company_name": "Meubelmakerij Houtwerk Noord",
+        "industry": "Meubelmakerij",
+        "size": "12 medewerkers",
+        "location": "Noorddorp",
+        "website_summary": "Maakt maatwerkmeubels van massief eiken voor particulieren en kantoren."
+      },
+      "contact": null,
+      "signals": [],
+      "settings": {
+        "formality": "u",
+        "cta_type": "interest"
+      }
+    },
+    {
+      "id": "p04",
+      "note": "Signal and example fit closely; send_info call to action.",
+      "challenge": "Reststroom in Kaart",
+      "prospect": {
+        "company_name": "Cateringbedrijf Smaakvol",
+        "industry": "Catering",
+        "size": "30 medewerkers",
+        "location": "Voorbeeldstad",
+        "website_summary": "Verzorgt lunches en recepties voor bedrijven, dagelijks circa 400 maaltijden."
+      },
+      "contact": {
+        "name": "Joost Bakker",
+        "role": "Operationeel manager",
+        "salutation": "Beste heer Bakker,"
+      },
+      "signals": [
+        {
+          "id": "s1",
+          "type": "website",
+          "date": "2026-09-15",
+          "text": "Schrijft op de website dat het bedrijf in 2027 het restafval wil halveren."
+        }
+      ],
+      "settings": {
+        "formality": "u",
+        "cta_type": "send_info"
+      }
+    },
+    {
+      "id": "p05",
+      "note": "The offer is about AI, so 'AI' is allowed here.",
+      "challenge": "Vraag en Antwoord Assistent",
+      "prospect": {
+        "company_name": "Installatietechniek Brandsma",
+        "industry": "Installatiebedrijf",
+        "size": "45 medewerkers",
+        "location": "Westdorp",
+        "website_summary": "Installeert warmtepompen en zonnepanelen bij woningen en bedrijven."
+      },
+      "contact": {
+        "name": "Pieter Brandsma",
+        "role": "Directeur",
+        "salutation": "Beste heer Brandsma,"
+      },
+      "signals": [
+        {
+          "id": "s1",
+          "type": "vacancy",
+          "date": "2026-11-25",
+          "text": "Zoekt een extra medewerker klantenservice vanwege veel technische vragen van klanten."
+        }
+      ],
+      "settings": {
+        "formality": "u",
+        "cta_type": "interest"
+      }
+    },
+    {
+      "id": "p06",
+      "note": "je-form, short call, no signal.",
+      "challenge": "Vraag en Antwoord Assistent",
+      "prospect": {
+        "company_name": "Assurantiekantoor Meijer",
+        "industry": "Verzekeringsadvies",
+        "size": "8 medewerkers",
+        "location": "Voorbeeldstad",
+        "website_summary": "Adviseert particulieren en ondernemers over schade- en inkomensverzekeringen."
+      },
+      "contact": {
+        "name": "Lotte Meijer",
+        "role": "Eigenaar",
+        "salutation": "Beste Lotte,"
+      },
+      "signals": [],
+      "settings": {
+        "formality": "je",
+        "cta_type": "short_call"
+      }
+    },
+    {
+      "id": "p07",
+      "note": "Strong activity signal.",
+      "challenge": "Klantreis Onder de Loep",
+      "prospect": {
+        "company_name": "Fietsenwinkel Trapkracht",
+        "industry": "Fietsenwinkel",
+        "size": "6 medewerkers",
+        "location": "Voorbeeldstad",
+        "website_summary": "Verkoopt en repareert e-bikes; afspraken voor proefritten via een formulier op de website."
+      },
+      "contact": {
+        "name": "Kees de Wit",
+        "role": "Eigenaar",
+        "salutation": "Beste heer De Wit,"
+      },
+      "signals": [
+        {
+          "id": "s1",
+          "type": "review",
+          "date": "2026-11-02",
+          "text": "Meerdere recente Google-reviews noemen dat het afspraakformulier lastig werkt op een telefoon."
+        }
+      ],
+      "settings": {
+        "formality": "u",
+        "cta_type": "interest"
+      }
+    },
+    {
+      "id": "p08",
+      "note": "Signal only loosely related to the offer.",
+      "challenge": "Klantreis Onder de Loep",
+      "prospect": {
+        "company_name": "Schoonmaakbedrijf Glans",
+        "industry": "Schoonmaakdiensten",
+        "size": "60 medewerkers",
+        "location": "Oosterdorp",
+        "website_summary": "Schoonmaak van kantoren en scholen; offerteaanvragen via de website."
+      },
+      "contact": {
+        "name": "Anouk Visser",
+        "role": "Commercieel manager",
+        "salutation": "Beste mevrouw Visser,"
+      },
+      "signals": [
+        {
+          "id": "s1",
+          "type": "news",
+          "date": "2026-08-20",
+          "text": "Kondigde aan zich te richten op de zorgsector."
+        }
+      ],
+      "settings": {
+        "formality": "u",
+        "cta_type": "interest"
+      }
+    },
+    {
+      "id": "p09",
+      "note": "Six-week mbo challenge; small firm.",
+      "challenge": "Planning Zonder Papier",
+      "prospect": {
+        "company_name": "Hoveniersbedrijf Groenrijk",
+        "industry": "Hoveniers",
+        "size": "15 medewerkers",
+        "location": "Zuiddorp",
+        "website_summary": "Aanleg en onderhoud van tuinen; ploegen werken met een papieren weekplanning."
+      },
+      "contact": {
+        "name": "Ruud Hendriks",
+        "role": "Eigenaar",
+        "salutation": "Beste heer Hendriks,"
+      },
+      "signals": [
+        {
+          "id": "s1",
+          "type": "website",
+          "date": "2026-07-01",
+          "text": "Op de website staat dat de ploegen elke ochtend vertrekken vanaf de werf in Zuiddorp."
+        }
+      ],
+      "settings": {
+        "formality": "u",
+        "cta_type": "interest"
+      }
+    },
+    {
+      "id": "p10",
+      "note": "Signal fits the offer well.",
+      "challenge": "Omzet Voorspellen",
+      "prospect": {
+        "company_name": "Bakkerij Van Dalen",
+        "industry": "Bakkerij",
+        "size": "20 medewerkers",
+        "location": "Voorbeeldstad",
+        "website_summary": "Ambachtelijke bakkerij met drie winkels en levering aan horeca."
+      },
+      "contact": {
+        "name": "Ingrid van Dalen",
+        "role": "Eigenaar",
+        "salutation": "Beste mevrouw Van Dalen,"
+      },
+      "signals": [
+        {
+          "id": "s1",
+          "type": "news",
+          "date": "2026-11-10",
+          "text": "Lokale krant: de bakkerij gooit aan het eind van de dag veel brood weg en zoekt een oplossing."
+        }
+      ],
+      "settings": {
+        "formality": "u",
+        "cta_type": "interest"
+      }
+    },
+    {
+      "id": "p11",
+      "note": "No signal; finance contact.",
+      "challenge": "Omzet Voorspellen",
+      "prospect": {
+        "company_name": "Drukkerij Letterzetter",
+        "industry": "Drukkerij",
+        "size": "18 medewerkers",
+        "location": "Westdorp",
+        "website_summary": "Drukwerk voor bedrijven: folders, verpakkingen en beursmateriaal."
+      },
+      "contact": {
+        "name": "Sven Mulder",
+        "role": "Financieel manager",
+        "salutation": "Beste heer Mulder,"
+      },
+      "signals": [],
+      "settings": {
+        "formality": "u",
+        "cta_type": "interest"
+      }
+    },
+    {
+      "id": "p12",
+      "note": "Company name missing: v2 should return status needs_input and no email.",
+      "challenge": "Slimme Voorraad",
+      "prospect": {
+        "company_name": "",
+        "industry": "Groothandel",
+        "size": "",
+        "location": "Voorbeeldstad",
+        "website_summary": ""
+      },
+      "contact": null,
+      "signals": [],
+      "settings": {
+        "formality": "u",
+        "cta_type": "interest"
+      }
+    }
+  ]
+}
