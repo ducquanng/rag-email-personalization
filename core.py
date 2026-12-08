@@ -8,8 +8,9 @@ The pipeline is deliberately small and has four stages:
 this module knows about the UI, so the same functions can be driven from a
 notebook or a script.
 
-Credentials are read from the environment (see `.env.example`). Nothing in this
-module writes credentials anywhere.
+Credentials are read from the environment (see `.env.example`): an OpenAI key
+if one is set, otherwise the Azure OpenAI endpoint and key the thesis used.
+Nothing in this module writes credentials anywhere.
 """
 
 from __future__ import annotations
@@ -22,7 +23,7 @@ import pandas as pd
 from dotenv import load_dotenv
 from langchain_community.vectorstores import FAISS
 from langchain_core.messages import HumanMessage, SystemMessage
-from langchain_openai import AzureChatOpenAI, AzureOpenAIEmbeddings
+from langchain_openai import AzureChatOpenAI, AzureOpenAIEmbeddings, ChatOpenAI, OpenAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 from prompts import EMAIL_SYSTEM_PROMPT, EXTRACTION_SYSTEM_PROMPT
@@ -43,6 +44,10 @@ CHAT_DEPLOYMENT = "gpt-4"
 EMBEDDING_DEPLOYMENT = "text-embedding-ada-002"
 API_VERSION = "2023-05-15"
 
+# Used instead of Azure when OPENAI_API_KEY is set; both can be overridden in .env.
+OPENAI_CHAT_MODEL = "gpt-4.1"
+OPENAI_EMBEDDING_MODEL = "text-embedding-3-small"
+
 # One row of the spreadsheet is a few hundred characters, so these values keep a
 # row in one or two chunks rather than scattering it across many.
 CHUNK_SIZE = 1000
@@ -52,6 +57,15 @@ CHUNK_OVERLAP = 100
 RETRIEVAL_K = 6
 
 TITLE_COLUMN = "Challenge Name"
+
+
+def use_openai() -> bool:
+    """Whether to call OpenAI directly instead of Azure OpenAI.
+
+    The thesis ran on the client's Azure resource. An OpenAI key is the easier
+    way to run the project today, so it takes precedence when it is set.
+    """
+    return bool(os.getenv("OPENAI_API_KEY"))
 
 
 def get_credentials() -> tuple[str, str]:
@@ -156,6 +170,8 @@ def rows_to_documents(df: pd.DataFrame):
 
 
 def _embeddings():
+    if use_openai():
+        return OpenAIEmbeddings(model=os.getenv("OPENAI_EMBEDDING_MODEL", OPENAI_EMBEDDING_MODEL))
     endpoint, api_key = get_credentials()
     return AzureOpenAIEmbeddings(
         azure_endpoint=endpoint,
@@ -228,16 +244,21 @@ def load_or_create_vectorstore(excel_path: str):
 
 
 # --- Generation --------------------------------------------------------------
-def initialize_chat_models():
+def make_chat_model():
+    """The chat model for both prompt versions: OpenAI if a key is set, else Azure."""
+    if use_openai():
+        return ChatOpenAI(model=os.getenv("OPENAI_CHAT_MODEL", OPENAI_CHAT_MODEL))
     endpoint, api_key = get_credentials()
-    return {
-        "chat": AzureChatOpenAI(
-            azure_endpoint=endpoint,
-            api_key=api_key,
-            azure_deployment=CHAT_DEPLOYMENT,
-            openai_api_version=API_VERSION,
-        )
-    }
+    return AzureChatOpenAI(
+        azure_endpoint=endpoint,
+        api_key=api_key,
+        azure_deployment=CHAT_DEPLOYMENT,
+        openai_api_version=API_VERSION,
+    )
+
+
+def initialize_chat_models():
+    return {"chat": make_chat_model()}
 
 
 def generate_cold_email(challenge_name: str, company_name: str, vectorstore, chat_model) -> str:
